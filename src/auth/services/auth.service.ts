@@ -4,6 +4,10 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import {
+  paginate,
+  PaginationQueryDto,
+} from '../../common/utils/pagination.util.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { HasherService } from '../../shared/services/hasher.service.js';
 import { LoginUserDto, RegisterUserDto } from '../dto/auth-dto.js';
@@ -62,5 +66,36 @@ export class AuthService {
     }
 
     return user;
+  }
+
+  async findOne(id: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+    });
+
+    return {
+      user,
+    };
+  }
+  async findAll({ page, limit }: PaginationQueryDto) {
+    console.log({ page, limit });
+    const skip = (page - 1) * limit;
+
+    const [users, totalItems] = await this.prisma.$transaction([
+      this.prisma.user.findMany({
+        skip,
+        take: limit,
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, fullName: true, email: true, createdAt: true },
+      }),
+      this.prisma.user.count(),
+    ]);
+
+    const result = paginate(users, totalItems, page, limit);
+
+    return {
+      users: result?.items,
+      pagination: result?.meta,
+    };
   }
 }
