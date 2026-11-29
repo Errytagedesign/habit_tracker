@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Public } from '../../common/decorators/public.decorator.js';
 import { ResponseMessage } from '../../common/decorators/response-message.decorator.js';
 import { PaginationQueryDto } from '../../common/utils/pagination.util.js';
 import { LoginUserDto, RegisterUserDto } from '../dto/auth-dto.js';
@@ -16,6 +17,7 @@ export class AuthController {
   }
 
   // Add a route for user login
+  @Public()
   @Post('login')
   async loginUser(@Body() loginUserDto: LoginUserDto) {
     return this.authService.loginUser(loginUserDto);

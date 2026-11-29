@@ -40,8 +40,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         message,
         error,
         data: null,
-        path: request.url,
-        timestamp: new Date().toISOString(),
+        // path: request.url,
+        // timestamp: new Date().toISOString(),
       });
     }
 

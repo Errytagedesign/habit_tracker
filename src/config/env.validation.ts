@@ -83,6 +83,10 @@ export class EnvironmentVariables {
   @IsNotEmpty()
   JWT_SECRET!: string;
 
+  @IsString()
+  @IsNotEmpty()
+  JWT_EXPIRES_IN!: string;
+
   @IsOptional()
   @IsString()
   JWT_REFRESH_SECRET?: string;

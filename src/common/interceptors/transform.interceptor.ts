@@ -43,7 +43,6 @@ export class TransformInterceptor<T> implements NestInterceptor<
 
     return next.handle().pipe(
       map((result) => {
-        console.log('interceptos-rsp>>>', result);
         if (isPaginatedResult<T>(result)) {
           return {
             success: true,

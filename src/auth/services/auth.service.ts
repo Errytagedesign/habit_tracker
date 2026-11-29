@@ -4,6 +4,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import {
   paginate,
   PaginationQueryDto,
@@ -17,6 +18,7 @@ export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly hasher: HasherService,
+    private readonly jwtService: JwtService,
   ) {}
 
   async registerUser(@Body() registerUserDto: RegisterUserDto) {
@@ -65,7 +67,15 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    return user;
+    const payload = {
+      sub: user.id,
+      email: user.email,
+    };
+
+    return {
+      access_token: this.jwtService.sign(payload),
+      user: { id: user.id, email: user.email, fullName: user.fullName },
+    };
   }
 
   async findOne(id: string) {
