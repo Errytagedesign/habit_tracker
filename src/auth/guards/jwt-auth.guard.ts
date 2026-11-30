@@ -12,6 +12,8 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   constructor(private readonly reflector: Reflector) {
     super();
   }
+  // this get checks if the route is marked as public using the custom decorator
+  // if it is public, the guard allows access without authentication
   canActivate(context: ExecutionContext) {
     const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
       context.getHandler(),
@@ -25,6 +27,10 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     return super.canActivate(context);
   }
 
+  //this handleRequest method will override the default behavior of the AuthGuard functiona with same name
+  //and also gain access to the authentication info such as the user and any errors
+  // this handles the request after the guard has authenticated the user
+  // it checks for errors and token expiration, and throws appropriate exceptions
   handleRequest(err: any, user: any, info: any) {
     if (err || !user) {
       if (

@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { Public } from '../../common/decorators/public.decorator.js';
 import { ResponseMessage } from '../../common/decorators/response-message.decorator.js';
 import { PaginationQueryDto } from '../../common/utils/pagination.util.js';
@@ -30,8 +31,8 @@ export class AuthController {
   }
 
   // Add a route for fetching a single user by ID
-  @Get('users/:id')
-  findOne(@Param('id') id: string) {
-    return this.authService.findOne(id);
+  @Get('me')
+  getProfile(@CurrentUser() user: any) {
+    return this.authService.getProfile(user);
   }
 }

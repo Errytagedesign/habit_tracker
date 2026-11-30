@@ -58,8 +58,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message: 'Internal server error',
       error: 'Internal Server Error',
       data: null,
-      path: request.url,
-      timestamp: new Date().toISOString(),
+      // path: request.url,
+      // timestamp: new Date().toISOString(),
     });
   }
 }

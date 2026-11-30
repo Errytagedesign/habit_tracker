@@ -4,7 +4,10 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { RequestUser } from '../../common/interfaces/auth.interface.js';
+import { getJWTExpirationISO } from '../../common/utils/date.util.js';
 import {
   paginate,
   PaginationQueryDto,
@@ -19,6 +22,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly hasher: HasherService,
     private readonly jwtService: JwtService,
+    private readonly config: ConfigService,
   ) {}
 
   async registerUser(@Body() registerUserDto: RegisterUserDto) {
@@ -47,8 +51,10 @@ export class AuthService {
   }
 
   async loginUser(@Body() loginUserDto: LoginUserDto) {
-    // 1. Find user by email
+    const jwtExp = this.config.get<string>('JWT_EXPIRES_IN')!;
+    const expiresAt = getJWTExpirationISO(jwtExp);
 
+    // 1. Find user by email
     const user = await this.prisma.user.findUnique({
       where: { email: loginUserDto.email },
     });
@@ -75,18 +81,14 @@ export class AuthService {
     return {
       access_token: this.jwtService.sign(payload),
       user: { id: user.id, email: user.email, fullName: user.fullName },
+      expiresAt,
     };
   }
 
-  async findOne(id: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { id },
-    });
-
-    return {
-      user,
-    };
+  async getProfile(user: RequestUser) {
+    return user;
   }
+
   async findAll({ page, limit }: PaginationQueryDto) {
     console.log({ page, limit });
     const skip = (page - 1) * limit;
