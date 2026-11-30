@@ -7,6 +7,8 @@ import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { validateEnv } from './config/env.validation.js';
+import { HabitsController } from './habits/controllers/habits.controller.js';
+import { HabitsModule } from './habits/habits.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -28,8 +30,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     PrismaModule,
+    HabitsModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, HabitsController],
   providers: [
     AppService,
     {

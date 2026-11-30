@@ -42,12 +42,12 @@ npm run start:dev
 
 Stand up registration and login so every later resource can be scoped to a user.
 
-- [ ] User entity (email, hashed password, timestamps)
-- [ ] `POST /auth/register` — create a user, hash the password
-- [ ] `POST /auth/login` — verify credentials, issue a JWT
-- [ ] Passport JWT strategy + guard to protect routes
-- [ ] `GET /auth/me` (or similar) to confirm the guard works
-- [ ] Return correct status codes: 201 created, 200 ok, 401 unauthorized
+- [✔️] User entity (email, hashed password, timestamps)
+- [✔️] `POST /auth/register` — create a user, hash the password
+- [✔️] `POST /auth/login` — verify credentials, issue a JWT
+- [✔️] Passport JWT strategy + guard to protect routes
+- [✔️] `GET /auth/me` (or similar) to confirm the guard works
+- [✔️] Return correct status codes: 201 created, 200 ok, 401 unauthorized
 
 You'll learn: Passport strategies, JWT issuing/verification, guards, password hashing (bcrypt/argon2),
 request-scoped user context.

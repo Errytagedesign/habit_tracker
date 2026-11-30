@@ -32,6 +32,7 @@ enum Frequency {
 model Habit {
   id        String   @id @default(uuid()) @db.Uuid
   title     String   @db.VarChar(255)
+  description String?
   frequency  Frequency
   archivedAt DateTime? @db.Timestamptz
   createdAt DateTime @default(now()) @db.Timestamptz
